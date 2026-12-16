@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voxel Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main class="interface" aria-label="Éditeur voxel 3D">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <strong>VOXEL</strong>
+          <span>BUILDER</span>
+        </div>
+      </div>
+
+      <nav class="view-controls" aria-label="Vues de la scène">
+        <button id="btn-reset" type="button"><span aria-hidden="true">↺</span> Réinitialiser</button>
+        <button id="btn-dessus" type="button"><span aria-hidden="true">⌖</span> Vue du dessus</button>
+      </nav>
+
+      <button id="btn-aide" type="button" title="Afficher l’aide (H)" aria-controls="aide" aria-expanded="true">
+        <span aria-hidden="true">?</span>
+      </button>
+    </header>
+
+    <aside id="aide" class="panneau" aria-label="Aide des commandes">
+      <div class="panneau-entete">
+        <div>
+          <span class="eyebrow">GUIDE RAPIDE</span>
+          <h2>Contrôles 3D</h2>
+        </div>
+        <span class="etat">EN LIGNE</span>
+      </div>
+
+      <div class="commandes">
+        <div class="commande">
+          <span class="icone souri-gauche" aria-hidden="true"></span>
+          <div><strong>Tourner</strong><small>Clic gauche + glisser</small></div>
+        </div>
+        <div class="commande">
+          <span class="icone molette" aria-hidden="true"></span>
+          <div><strong>Zoomer</strong><small>Molette de souris</small></div>
+        </div>
+        <div class="commande">
+          <span class="icone souri-droite" aria-hidden="true"></span>
+          <div><strong>Déplacer</strong><small>Clic droit + glisser</small></div>
+        </div>
+        <div class="commande commande-desactivee">
+          <kbd>+</kbd>
+          <div><strong>Poser un cube</strong><small>Bientôt disponible</small></div>
+        </div>
+      </div>
+
+      <div class="raccourcis">
+        <span><kbd>A</kbd> Axes</span>
+        <span><kbd>H</kbd> Aide</span>
+      </div>
+
+      <p class="mobile"><strong>TACTILE</strong> 1 doigt pour tourner · 2 doigts pour zoomer</p>
+
+      <div class="legende-axes" aria-label="Couleurs des axes">
+        <span><i class="axe-x"></i> X</span>
+        <span><i class="axe-y"></i> Y</span>
+        <span><i class="axe-z"></i> Z</span>
+      </div>
+    </aside>
+
+    <div id="info" role="status">Astuce : clic gauche + glisser pour tourner la vue</div>
+  </main>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
